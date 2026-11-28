@@ -560,4 +560,40 @@ addEventListener('hashchange',()=>render());render();
   el.setAttribute('tabindex','-1');
   try{el.focus({preventScroll:true})}catch(e){}
 })();
-</script><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script><style id="ew-ip-css">
+#ewip{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:460px;margin-inline:auto;background:var(--card,#fff);color:var(--tx,#1C293D);border:1px solid var(--bd,#E2E8EC);border-radius:16px;box-shadow:0 10px 34px rgba(4,17,60,.28);padding:14px 14px 14px;display:none;font-family:Cairo,Inter,sans-serif;line-height:1.5;-webkit-user-select:none;user-select:none}
+#ewip.on{display:block;animation:ewipin .35s ease-out}
+@keyframes ewipin{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#ewip.on{animation:none}}
+#ewip .r{display:flex;align-items:center;gap:12px}
+#ewip img{width:46px;height:46px;border-radius:11px;flex:none;background:#17243D}
+#ewip b{display:block;font-size:15px}
+#ewip span.d{display:block;font-size:13px;color:var(--tx2,#6D7888)}
+#ewip .x{position:absolute;top:4px;inset-inline-end:4px;width:44px;height:44px;border:0;background:none;color:var(--tx2,#6D7888);font-size:22px;cursor:pointer;line-height:1}
+#ewip .go{margin-top:12px;width:100%;padding:10px 16px;border-radius:10px;border:1px solid var(--p,#087E78);background:var(--p,#087E78);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+#ewip .go[hidden]{display:none}
+#ewip .ios{margin-top:10px;font-size:13.5px;background:var(--g,#EDF1F3);border-radius:10px;padding:8px 12px}
+#ewip .ios[hidden]{display:none}
+#ewip .r{padding-inline-end:30px}
+</style>
+<div id="ewip" role="dialog" aria-live="polite" aria-labelledby="ewip-t"><button class="x" type="button" id="ewip-x" aria-label="إغلاق | Close">&times;</button><div class="r"><img id="ewip-i" alt="" width="46" height="46"><div><b id="ewip-t"></b><span class="d" id="ewip-d"></span></div></div><button class="go" type="button" id="ewip-b" hidden></button><div class="ios" id="ewip-s" hidden></div></div>
+<script>/* El Warsha (c) ENG/M.Hany - install prompt */
+(function(){var K='ew_ip_x',dp=null,box=document.getElementById('ewip');if(!box)return;
+function st(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function dis(){try{var t=+localStorage.getItem(K);return t&&Date.now()-t<6048e5}catch(e){return false}}
+var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var T={ar:{t:'ثبّت التطبيق',d:'افتحه من الشاشة الرئيسية زي أي تطبيق، وبيشتغل من غير نت.',b:'ثبّت التطبيق',s:'اضغط زر المشاركة ثم "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).',c:'إغلاق'},
+en:{t:'Install the app',d:'Open it from your home screen like any app. Works offline.',b:'Install app',s:'Tap the Share button, then "Add to Home Screen".',c:'Close'}};
+function lg(){return document.documentElement.lang==='en'?'en':'ar'}
+function txt(){var x=T[lg()];document.getElementById('ewip-t').textContent=x.t;document.getElementById('ewip-d').textContent=x.d;document.getElementById('ewip-b').textContent=x.b;document.getElementById('ewip-s').textContent=x.s;document.getElementById('ewip-x').setAttribute('aria-label',x.c)}
+function show(){if(st()||dis())return;var m=document.querySelector('link[rel=icon]');var i=document.getElementById('ewip-i');if(m&&!i.src)i.src=m.href;txt();document.getElementById('ewip-b').hidden=!dp;document.getElementById('ewip-s').hidden=!!dp;box.classList.add('on')}
+function hide(){box.classList.remove('on')}
+function dismiss(){hide();try{localStorage.setItem(K,String(Date.now()))}catch(e){}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show()});
+window.addEventListener('appinstalled',function(){dp=null;hide()});
+document.getElementById('ewip-x').addEventListener('click',dismiss);
+document.getElementById('ewip-b').addEventListener('click',function(){if(!dp)return;var p=dp;dp=null;hide();p.prompt();p.userChoice.then(function(){}).catch(function(){})});
+new MutationObserver(function(){if(box.classList.contains('on'))txt()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+if(ios&&!st())setTimeout(show,1500);
+})();</script>
+</body></html>
