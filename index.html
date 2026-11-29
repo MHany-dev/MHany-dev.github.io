@@ -538,7 +538,7 @@ addEventListener('hashchange',()=>render());render();
 /* ===== INTRO OVERLAY ===== */
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var DUR=reduce?4500:8000;
+  var DUR=reduce?6000:10000;
   var steps=[['pin',L('ابحث عن حرفي في منطقتك|Find a craftsman in your area')],['star',L('قارن التقييمات والنقاط|Compare ratings and points')],['phone',L('تواصل معه مباشرة|Contact them directly')]];
   var el=document.createElement('div');
   el.className='in';el.id='in';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',L('مقدمة عن منصة الورشة|Introducing El Warsha'));
