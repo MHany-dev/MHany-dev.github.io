@@ -301,7 +301,7 @@ img.av{object-fit:cover}
 .in-step .n{width:34px;height:34px;flex:none;border-radius:11px;background:linear-gradient(180deg,#F1C766,#E8B44D);color:#17243D;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 0 #C58D2D}
 .in-step .n .i{width:19px;height:19px;stroke-width:2.4}
 .in-credit{font-size:13.5px;color:#DCE5F1;margin:2px 0 0;animation:inUp .7s 3.4s ease both}
-.in-credit b{display:inline-block;margin-inline-start:7px;direction:ltr;unicode-bidi:isolate;background:linear-gradient(180deg,#F1C766,#E8B44D);color:#17243D;border-radius:20px;padding:3px 13px;font-weight:800;letter-spacing:.3px;box-shadow:0 2px 0 #C58D2D}
+.in-credit b{margin-top:6px;display:inline-block;margin-inline-start:0px;direction:ltr;unicode-bidi:isolate;background:linear-gradient(180deg,#F1C766,#E8B44D);color:#17243D;border-radius:20px;padding:3px 13px;font-weight:800;letter-spacing:.3px;box-shadow:0 2px 0 #C58D2D}
 .in-skip{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid #ffffff3d;background:#ffffff1a;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
 .in-skip:hover{background:#ffffff2b}.in-skip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .in-bar{position:absolute;z-index:3;bottom:0;inset-inline:0;height:4px;background:#ffffff1f}
@@ -550,7 +550,7 @@ addEventListener('hashchange',()=>render());render();
    +'<p class="in-tag">'+E(L('منصة تربط العملاء بالحرفيين ومقدمي الخدمات المنزلية في القاهرة|A platform connecting customers with craftsmen and home-service providers in Cairo'))+'</p>'
    +'<ul class="in-steps">'+steps.map(function(s){return '<li class="in-step"><span class="n">'+ic(s[0])+'</span><span>'+E(s[1])+'</span></li>'}).join('')+'</ul>'
    +'<p class="in-note">'+E(L('تنبيه: الأرقام وبيانات الحرفيين تجريبية، ويُفضّل عدم الاتصال بها.|Note: phone numbers and craftsmen data are demo only. Please do not call them.'))+'</p>'
-   +'<p class="in-credit">'+E(L('فكرة وتصميم|Concept and design'))+' <b>ENG/M.Hany</b></p>'
+   +'<p class="in-credit">'+E(L('فكرة وتصميم|Concept and design'))+' <br><b>ENG/M.HANY</b><br><b>ENG/Amira</b></p>'
    +'</div>'
    +'<div class="in-bar"><i style="animation-duration:'+DUR+'ms"></i></div>';
   document.body.appendChild(el);
