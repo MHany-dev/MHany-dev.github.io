@@ -5,6 +5,7 @@ self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(func
 self.addEventListener('fetch',function(e){
  var r=e.request;if(r.method!=='GET')return;
  var u=new URL(r.url);
+ if(u.origin===location.origin&&u.pathname.indexOf('/lo2ma/')===0)return;
  if(r.mode==='navigate'){e.respondWith(fetch(r).then(function(x){var y=x.clone();caches.open(C).then(function(c){c.put('index.html',y)});return x}).catch(function(){return caches.match('index.html')}));return}
  var ok=u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
  if(!ok)return;
