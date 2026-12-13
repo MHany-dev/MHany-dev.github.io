@@ -289,6 +289,14 @@ img.av{object-fit:cover}
 .in::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#ffffff2e 1px,transparent 1.2px);background-size:26px 26px;opacity:.55}
 .in::after{content:"";position:absolute;top:-190px;left:50%;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:radial-gradient(circle,#E8B44D3D,transparent 62%);animation:inGlow 4.2s ease-in-out infinite}
 .in-stage{position:relative;z-index:1;width:min(420px,100%);max-height:calc(100dvh - 44px);overflow-y:auto;overflow-x:hidden;text-align:center;padding:6px 2px;scrollbar-width:none;-ms-overflow-style:none}.in-stage::-webkit-scrollbar{display:none}
+.in-hero{display:none}
+.in.has-video .in-hero{display:block;width:min(94%,391px);margin:0 auto 8px;aspect-ratio:16/9;overflow:hidden;border-radius:18px;border:1px solid #ffffff1f;box-shadow:0 14px 34px #00000059;background:#0B1730}
+.in-hero video{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.5);transform-origin:50% 52%}
+@media(max-height:800px){.in.has-video .in-hero{width:min(94%,290px);margin-bottom:6px}.in-hero video{transform:scale(1.32);transform-origin:50% 52%}.in.has-video .in-tag{margin-bottom:12px}}
+@media(max-height:700px){.in.has-video .in-hero{width:min(94%,210px)}.in-hero video{transform:scale(1.28)}.in.has-video .in-tag{margin-bottom:8px}.in.has-video .in-note{margin-bottom:8px}}
+.in.has-video .in-logo{display:none}
+.in:not(.in-go) .in-stage>*{animation-play-state:paused}
+.in-go .in-stage>*{animation-play-state:running}
 .in-logo{width:76px;height:76px;border-radius:24px;background:linear-gradient(155deg,#10A79A,#087E78);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 12px 28px #087E7859,0 0 0 7px #E8B44D26;animation:inPop .75s cubic-bezier(.2,.85,.3,1.15) both}
 .in-logo svg{width:38px;height:38px}
 .in-kick{font-size:11px;letter-spacing:2.6px;font-weight:800;color:var(--gold);margin:0 0 6px;animation:inUp .6s .45s ease both}
@@ -538,12 +546,14 @@ addEventListener('hashchange',()=>render());render();
 /* ===== INTRO OVERLAY ===== */
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var DUR=reduce?6000:10000;
+  var DUR=reduce?6000:10350,VSTART=2.9;
+  var watch=null,vid=null,playing=false;
   var steps=[['pin',L('ابحث عن حرفي في منطقتك|Find a craftsman in your area')],['star',L('قارن التقييمات والنقاط|Compare ratings and points')],['phone',L('تواصل معه مباشرة|Contact them directly')]];
   var el=document.createElement('div');
   el.className='in';el.id='in';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',L('مقدمة عن منصة الورشة|Introducing El Warsha'));
   el.innerHTML='<button type="button" class="in-skip" id="inSk">'+E(L('تخطي المقدمة|Skip intro'))+'<span aria-hidden="true">&#187;</span></button>'
    +'<div class="in-stage">'
+   +'<div class="in-hero"><video id="inV" src="elwarsha-16x9.mp4" poster="elwarsha-poster.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div>'
    +'<div class="in-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC.wrench+'</svg></div>'
    +'<p class="in-kick">FIND THE RIGHT CRAFTSMAN</p>'
    +'<h1 class="in-title">'+E(L('الورشة|El Warsha'))+'</h1>'
@@ -554,13 +564,30 @@ addEventListener('hashchange',()=>render());render();
    +'</div>'
    +'<div class="in-bar"><i style="animation-duration:'+DUR+'ms"></i></div>';
   document.body.appendChild(el);
+  vid=el.querySelector('#inV');
   var prevOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
   var done=false,timer;
-  function close(){if(done)return;done=true;clearTimeout(timer);el.classList.add('out');document.body.style.overflow=prevOverflow;
+  function close(){if(done)return;done=true;clearTimeout(timer);clearInterval(watch);try{if(vid)vid.pause()}catch(e){}el.classList.add('out');document.body.style.overflow=prevOverflow;
     setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);var a=document.getElementById('app');if(a){try{a.focus({preventScroll:true})}catch(e){a.focus()}}},430);}
   el.querySelector('#inSk').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(done)return;if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();close()}});
-  timer=setTimeout(close,DUR);
+  var bar=el.querySelector('.in-bar i');
+  function arm(ms){clearTimeout(timer);timer=setTimeout(close,ms);if(bar)bar.style.animationDuration=ms+'ms'}
+  function goText(){if(!el.classList.contains('in-go'))el.classList.add('in-go')}
+  function staticLogo(){el.classList.remove('has-video');goText()}
+  arm(DUR);
+  if(reduce){try{vid.preload='none'}catch(e){}goText()}
+  else if(vid){
+    el.classList.add('has-video');
+    try{vid.muted=true}catch(e){}
+    vid.addEventListener('error',function(){if(!playing)staticLogo()},true);
+    watch=setInterval(function(){if(playing&&vid.currentTime>=VSTART){goText();clearInterval(watch);watch=null}},120);
+    var pr=vid.play();
+    if(pr&&pr.then){pr.then(function(){playing=true}).catch(function(){goText()})}
+    else{playing=true}
+    setTimeout(function(){if(!playing)goText()},3400);
+  }
+  else{goText()}
   el.setAttribute('tabindex','-1');
   try{el.focus({preventScroll:true})}catch(e){}
 })();
