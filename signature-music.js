@@ -11,14 +11,28 @@
     var vol=Math.max(0,Math.min(100,parseInt(ls(KEY_V,'42'),10)||0));
     var muted=ls(KEY_M,'0')==='1';
     a.volume=vol/100;a.muted=muted;
-    var blocked=false,done=false;
-    function start(){if(done)return;var p=a.play();if(p&&p.catch)p.catch(function(){blocked=true});}
+    var done=false,tries=0;
+    function start(){
+      if(done)return;
+      try{a.muted=(ls(KEY_M,'0')==='1')}catch(e){}
+      var p=a.play();
+      if(p&&p.catch)p.catch(function(){});
+    }
     function fade(){if(done)return;done=true;var v=a.volume,t0=Date.now();
       var iv=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/400);
         try{a.volume=Math.max(0,v*(1-k))}catch(e){}
         if(k>=1){clearInterval(iv);try{a.pause()}catch(e){}}},40);}
-    ['pointerdown','keydown','touchstart'].forEach(function(ev){
-      document.addEventListener(ev,function(){if(blocked){blocked=false;start();}},{passive:true});});
+    /* the first gesture of ANY kind starts the music; it never closes the intro */
+    var evs=['pointerdown','touchstart','touchend','mousedown','keydown','wheel','scroll','touchmove','pointermove'];
+    function gesture(){
+      if(done)return;
+      if(a.paused){start()}
+    }
+    evs.forEach(function(ev){
+      var tgt=(ev==='scroll'||ev==='wheel')?window:document;
+      try{tgt.addEventListener(ev,gesture,{passive:true,capture:true})}catch(e){tgt.addEventListener(ev,gesture,true)}
+    });
+    a.addEventListener('canplay',function(){if(!done&&a.paused)start()});
     start();
     function ic(on){
       return on?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg>'
@@ -37,22 +51,22 @@
       rng.type='range';rng.min='0';rng.max='100';rng.step='5';rng.value=String(vol);
       rng.setAttribute('aria-label','مستوى الصوت|Volume');
       rng.style.cssText='width:70px;accent-color:#E8B44D;cursor:pointer';
-      function paint(){btn.innerHTML=ic(!muted&&vol>0);}
-      btn.addEventListener('click',function(){
+      function paint(){btn.innerHTML=ic(!muted&&vol>0)}
+      btn.addEventListener('click',function(ev){
+        if(ev&&ev.stopPropagation)ev.stopPropagation();
         muted=!muted;lsSet(KEY_M,muted?'1':'0');a.muted=muted;
         if(!muted&&vol===0){vol=42;rng.value='42';a.volume=0.42;lsSet(KEY_V,'42')}
-        paint();
-        if(blocked){blocked=false;start();}
+        paint();if(a.paused)start();
       });
-      rng.addEventListener('input',function(){
+      rng.addEventListener('input',function(ev){
+        if(ev&&ev.stopPropagation)ev.stopPropagation();
         vol=parseInt(rng.value,10)||0;lsSet(KEY_V,String(vol));
         a.volume=vol/100;
         if(vol>0&&muted){muted=false;lsSet(KEY_M,'0');a.muted=false}
-        paint();
-        if(blocked){blocked=false;start();}
+        paint();if(a.paused)start();
       });
-      paint();
-      box.appendChild(btn);box.appendChild(rng);el.appendChild(box);
+      rng.addEventListener('pointerdown',function(ev){if(ev&&ev.stopPropagation)ev.stopPropagation()});
+      paint();box.appendChild(btn);box.appendChild(rng);el.appendChild(box);
     }
     var w=setInterval(function(){
       var el=document.getElementById('in');
