@@ -19,3 +19,6 @@ var nd=11;for(var k=0;k<nd;k++){var ds=R(3,7.5),vx=R(-85,85),vy=-R(150,290),g=52
 var d=mk(box,'left:'+(-ds/2)+'px;top:'+(-ds/2)+'px;width:'+ds+'px;height:'+ds*1.25+'px;border-radius:50%;background:rgba(238,251,255,.97)');
 reg(d.animate(kf,{duration:T,delay:R(0,90),easing:'linear',fill:'both'}))}}
 document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&e.button!==0)return;var t=e.target;if(!t||!t.closest)return;var host=t.closest('.brand-hero');if(!host)return;if(t.closest('a,button,summary,details,input,select,textarea,label,.menu'))return;var b=host.getBoundingClientRect();drop(host,e.clientX-b.left,e.clientY-b.top);},{passive:true});})();
+
+/* El Warsha - signature intro music: load the player (audio embedded in signature-music.js) */
+(function(){try{var s=document.createElement('script');s.src='signature-music.js';s.async=false;document.head.appendChild(s);}catch(e){}})();
