@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Lily bouquet</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .stage { position: relative; width: 100%; max-width: 460px; aspect-ratio: 9 / 16; background: #000; overflow: hidden; }
+  .stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; opacity: 0; transition: opacity 200ms ease; }
+  .stage video.is-playing { opacity: 1; }
+  .stage button {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    appearance: none; background: transparent; color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px;
+    padding: 14px 34px; font: inherit; font-size: 13px; letter-spacing: 0.32em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, opacity 160ms ease;
+  }
+  .stage button[disabled] { opacity: 0.45; cursor: default; }
+  .stage button:not([disabled]):hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+  .stage button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  @media (min-width: 700px) { .stage { max-width: 430px; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <video id="video" src="lily.mp4" playsinline muted preload="auto"></video>
+  <audio id="music" src="tamally.mp3" preload="none"></audio>
+  <button id="start" type="button" disabled>Start</button>
+</div>
+<script>
+  (function () {
+    var video = document.getElementById('video');
+    var button = document.getElementById('start');
+    var music = document.getElementById('music');
+    video.addEventListener('canplay', function () { button.disabled = false; });
+    video.addEventListener('ended', function () {
+      video.classList.remove('is-playing');
+      button.hidden = false;
+      music.pause();
+    });
+    button.addEventListener('click', function () {
+      button.hidden = true;
+      video.classList.add('is-playing');
+      video.currentTime = 0;
+      try {
+        music.currentTime = 0;
+        music.volume = 1;
+        var sung = music.play();
+        if (sung && sung.catch) sung.catch(function () {});
+      } catch (e) {}
+      var played = video.play();
+      if (played && played.catch) played.catch(function () {
+        video.classList.remove('is-playing');
+        button.hidden = false;
+      });
+    });
+  })();
+</script>
+</body>
+</html>
